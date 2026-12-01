@@ -18,7 +18,7 @@
     "author": "Luke Hurst",
     "license": "ISC",
     "dependencies": {
-        "@aws-sdk/client-ssm": "^3.1157.0",
+        "@aws-sdk/client-ssm": "^3.1177.0",
         "debug": "^4.4.3",
         "spotify-web-api-node": "^5.0.2"
     },
