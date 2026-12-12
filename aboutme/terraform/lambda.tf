@@ -40,6 +40,7 @@ resource "aws_lambda_function" "current_contribs" {
   handler       = "index.handler"
   runtime       = "nodejs24.x"
   timeout       = 10
+  memory_size   = 256
 
   environment {
     variables = {
