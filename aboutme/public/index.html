@@ -72,7 +72,7 @@
                         href="https://developer.spotify.com/web-api/get-users-top-artists-and-tracks/"
                         class="hover:no-underline"
                     >
-                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
+                        <h2 class="text-xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
                             Top Tracks
                         </h2>
                     </a>
@@ -110,17 +110,28 @@
                             class="h-8 w-8 shrink-0"
                         />
                     </a>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
+                    <h2 class="text-xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
                         Current Contributions
                     </h2>
                 </div>
-                <a
-                    class="github-button"
-                    href="https://github.com/ljhurst"
-                    data-size="large"
-                    aria-label="Follow @ljhurst on GitHub"
-                    >Follow @ljhurst</a
-                >
+                <span class="flex leading-none sm:hidden">
+                    <a
+                        class="github-button"
+                        href="https://github.com/ljhurst"
+                        data-size="large"
+                        aria-label="Follow @ljhurst on GitHub"
+                        >Follow</a
+                    >
+                </span>
+                <span class="hidden leading-none sm:flex">
+                    <a
+                        class="github-button"
+                        href="https://github.com/ljhurst"
+                        data-size="large"
+                        aria-label="Follow @ljhurst on GitHub"
+                        >Follow @ljhurst</a
+                    >
+                </span>
             </div>
             <ol id="current-contribs-list"></ol>
         </section>
@@ -138,7 +149,7 @@
                             class="h-8 w-8 shrink-0"
                         />
                     </a>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
+                    <h2 class="text-xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
                         Recent Runs
                     </h2>
                 </div>
