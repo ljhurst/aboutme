@@ -1,6 +1,6 @@
 {
     "name": "aboutme",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "description": "A repository for my personal website",
     "type": "module",
     "main": "index.js",
@@ -14,7 +14,8 @@
         "lint:fix": "npm run lint -- --fix",
         "preflight": "npm run format && npm run lint:fix",
         "test": "echo \"Error: no test specified\" && exit 1",
-        "build": "rm -rf dist && mkdir -p dist && cp -r images js index.html dist/ && npm run build:vendor && npm run build:css && npm run build:templates",
+        "build": "rm -rf dist && mkdir -p dist && cp -r images js dist/ && npm run build:html && npm run build:vendor && npm run build:css && npm run build:templates",
+        "build:html": "sed \"s/__APP_VERSION__/$npm_package_version/\" index.html > dist/index.html",
         "build:vendor": "mkdir -p dist/js/vendor && cp node_modules/handlebars/dist/handlebars.runtime.min.js dist/js/vendor/",
         "build:css": "tailwindcss -i src/tailwind.css -o dist/css/tailwind.css --minify",
         "build:templates": "handlebars templates -e hbs -f dist/js/templates.js --min"
