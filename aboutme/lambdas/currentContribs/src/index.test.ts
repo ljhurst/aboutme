@@ -35,7 +35,7 @@ test('calls GitHub with the stored token and returns at most 5 repos', async () 
     } as unknown as APIGatewayProxyEvent);
 
     assert.equal(JSON.parse(result.body).length, 5);
-    assert.equal(fetch.mock.callCount(), 6);
+    assert.equal(fetch.mock.callCount(), 8);
     for (const call of fetch.mock.calls) {
         const [, init] = call.arguments as unknown as [string, RequestInit];
         assert.equal((init.headers as Record<string, string>).authorization, 'token secret-token');
