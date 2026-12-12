@@ -6,7 +6,7 @@ locals {
     }
     current_contribs = {
       name       = "lj-aboutme-current-contribs"
-      ssm_params = []
+      ssm_params = [local.github_token_ssm_param]
     }
     recent_runs = {
       name       = "lj-aboutme-recent-runs"
@@ -43,7 +43,8 @@ resource "aws_lambda_function" "current_contribs" {
 
   environment {
     variables = {
-      "DEBUG" = "current-contribs:lambda"
+      "DEBUG"                  = "current-contribs:lambda"
+      "GITHUB_TOKEN_SSM_PARAM" = local.github_token_ssm_param
     }
   }
 

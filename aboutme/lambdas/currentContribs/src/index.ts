@@ -3,21 +3,27 @@ import type { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import createDebug from 'debug';
 
 import { getRecentContributions } from './contributions.js';
+import { getParameters, parameterNameFromEnv } from './ssm.js';
 import type { RepoContribution, QueryStringParameters, ErrorResponse } from './types.js';
 
 const log = createDebug('current-contribs:lambda');
 
-const octokit = new Octokit();
-
 const GITHUB_USERNAME = 'ljhurst';
-const DEFAULT_REPOS_LIMIT = 5;
+// Every repo costs a GitHub call and the endpoint is public
+const MAX_REPOS_LIMIT = 5;
+
+let octokit: Octokit | undefined;
 
 export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
     log(`Received event: ${JSON.stringify(event)}`);
 
     try {
         const reposLimit = getReposLimit(event.queryStringParameters);
-        const contributions = await getRecentContributions(octokit, GITHUB_USERNAME, reposLimit);
+        const contributions = await getRecentContributions(
+            await getClient(),
+            GITHUB_USERNAME,
+            reposLimit,
+        );
 
         return lambdaResponse(200, contributions);
     } catch (error) {
@@ -27,9 +33,20 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
     }
 };
 
+const getClient = async (): Promise<Octokit> => {
+    if (!octokit) {
+        const tokenParam = parameterNameFromEnv('GITHUB_TOKEN_SSM_PARAM');
+        const parameters = await getParameters([tokenParam]);
+
+        octokit = new Octokit({ auth: parameters.get(tokenParam) });
+    }
+
+    return octokit;
+};
+
 const getReposLimit = (queryStringParameters: QueryStringParameters): number => {
     const limit = parseInt(queryStringParameters?.limit ?? '', 10);
-    return isNaN(limit) ? DEFAULT_REPOS_LIMIT : limit;
+    return isNaN(limit) ? MAX_REPOS_LIMIT : Math.min(Math.max(limit, 1), MAX_REPOS_LIMIT);
 };
 
 const lambdaResponse = (
