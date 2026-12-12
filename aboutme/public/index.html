@@ -55,13 +55,16 @@
         </section>
 
         <section>
-            <div id="top-tracks-header" class="flex items-center justify-between">
+            <div
+                id="top-tracks-header"
+                class="my-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+            >
                 <div class="flex items-center gap-2">
                     <a href="https://spotify.com" target="_blank">
                         <img
                             src="https://www.google.com/s2/favicons?domain=spotify.com&sz=64"
                             alt="Spotify favicon"
-                            class="h-8 w-8"
+                            class="h-8 w-8 shrink-0"
                         />
                     </a>
                     <a
@@ -69,16 +72,22 @@
                         href="https://developer.spotify.com/web-api/get-users-top-artists-and-tracks/"
                         class="hover:no-underline"
                     >
-                        <h2 class="text-3xl font-bold text-gray-700 mt-8 mb-8">Top Tracks</h2>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
+                            Top Tracks
+                        </h2>
                     </a>
                 </div>
                 <a
                     href="https://open.spotify.com/user/ljhurst?go=1&sp_cid=follow_button"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-[#1DB954] hover:bg-[#1ed760] hover:no-underline text-white font-semibold rounded-full transition-colors duration-200"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 text-sm whitespace-nowrap sm:px-4 sm:py-2 sm:text-base bg-[#1DB954] hover:bg-[#1ed760] hover:no-underline text-white font-semibold rounded-full transition-colors duration-200"
                 >
-                    <img src="images/spotify-dark.svg" alt="Spotify Logo" class="w-5 h-5" />
+                    <img
+                        src="images/spotify-dark.svg"
+                        alt="Spotify Logo"
+                        class="w-4 h-4 sm:w-5 sm:h-5"
+                    />
                     Follow @ljhurst
                 </a>
             </div>
@@ -89,16 +98,19 @@
         </section>
 
         <section>
-            <div id="current-contribs-header" class="flex items-center justify-between">
+            <div
+                id="current-contribs-header"
+                class="my-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+            >
                 <div class="flex items-center gap-2">
                     <a href="https://github.com" target="_blank">
                         <img
                             src="https://www.google.com/s2/favicons?domain=github.com&sz=256"
                             alt="Github favicon"
-                            class="h-8 w-8"
+                            class="h-8 w-8 shrink-0"
                         />
                     </a>
-                    <h2 class="text-3xl font-bold text-gray-700 mt-8 mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
                         Current Contributions
                     </h2>
                 </div>
@@ -114,16 +126,21 @@
         </section>
 
         <section>
-            <div id="recent-runs-header" class="flex items-center justify-between">
+            <div
+                id="recent-runs-header"
+                class="my-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+            >
                 <div class="flex items-center gap-2">
                     <a href="https://nike.com" target="_blank">
                         <img
                             src="https://www.google.com/s2/favicons?domain=nike.com&sz=256"
                             alt="Nike favicon"
-                            class="h-8 w-8"
+                            class="h-8 w-8 shrink-0"
                         />
                     </a>
-                    <h2 class="text-3xl font-bold text-gray-700 mt-8 mb-8">Recent Runs</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 whitespace-nowrap">
+                        Recent Runs
+                    </h2>
                 </div>
             </div>
             <ol id="recent-runs-list"></ol>
