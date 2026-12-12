@@ -26,12 +26,15 @@ const fakeClient = (
     events: unknown[],
     commits: Record<string, Commit[]>,
     failures: Record<string, number> = {},
+    laterPages: unknown[][] = [],
 ) => {
     const requested: string[] = [];
     const client = {
         rest: {
             activity: {
-                listPublicEventsForUser: async () => ({ data: events }),
+                listPublicEventsForUser: async ({ page }: { page: number }) => ({
+                    data: [events, ...laterPages][page - 1] ?? [],
+                }),
             },
             repos: {
                 listCommits: async ({ repo }: { repo: string }) => {
@@ -75,6 +78,22 @@ describe('getRecentContributions', () => {
             ],
         );
         assert.deepEqual(requested, ['new', 'old']);
+    });
+
+    it('finds a repo pushed only on the third page of events', async () => {
+        const { client } = fakeClient(
+            [push('a', '2026-01-03')],
+            { a: [commit('2026-01-03')], c: [commit('2026-01-01')] },
+            {},
+            [[], [push('c', '2026-01-01')]],
+        );
+
+        const result = await getRecentContributions(client, 'octo', 5);
+
+        assert.deepEqual(
+            result.map((contribution) => contribution.repo.name),
+            ['a', 'c'],
+        );
     });
 
     it('keeps only the subject line of each message', async () => {

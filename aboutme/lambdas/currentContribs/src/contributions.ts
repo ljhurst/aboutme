@@ -3,6 +3,8 @@ import type { Octokit } from '@octokit/rest';
 import type { RepoContribution } from './types.js';
 
 const EVENTS_PER_PAGE = 100;
+// GitHub serves at most 300 events, and issues and pull requests can crowd pushes out of a page
+const EVENT_PAGES = [1, 2, 3];
 const COMMITS_PER_REPO = 3;
 // Deleted, renamed or private repos answer 404 and empty ones 409
 const UNAVAILABLE_REPO_STATUSES = [404, 409];
@@ -32,12 +34,18 @@ export const getRecentContributions = async (
 };
 
 const getPushedRepos = async (client: Octokit, username: string): Promise<string[]> => {
-    const result = await client.rest.activity.listPublicEventsForUser({
-        username,
-        per_page: EVENTS_PER_PAGE,
-    });
+    const pages = await Promise.all(
+        EVENT_PAGES.map((page) =>
+            client.rest.activity.listPublicEventsForUser({
+                username,
+                per_page: EVENTS_PER_PAGE,
+                page,
+            }),
+        ),
+    );
 
-    const pushes = result.data
+    const pushes = pages
+        .flatMap((result) => result.data)
         .filter((event) => event.type === 'PushEvent')
         .sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''));
 
