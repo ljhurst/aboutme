@@ -64,15 +64,15 @@
         setInnerHtmlById(listId, template(errorData));
     }
 
-    function handleError(sectionName, error, listId) {
+    function handleError({ sectionName, listId, provider }, error) {
         console.error(`Error processing ${sectionName}:`, error);
 
-        if (error.retryAt) {
+        if (error.retryAt && provider) {
             const retryTime = new Date(error.retryAt).toLocaleTimeString([], {
                 hour: 'numeric',
                 minute: '2-digit',
             });
-            renderError(listId, Handlebars.templates['rate-limit'], { retryTime });
+            renderError(listId, Handlebars.templates['rate-limit'], { ...provider, retryTime });
             return;
         }
 
@@ -153,7 +153,7 @@
                 const data = await fetchData(config.endpoint);
                 renderSection(config.listId, template, data);
             } catch (error) {
-                handleError(config.sectionName, error, config.listId);
+                handleError(config, error);
             }
         };
 
@@ -194,6 +194,12 @@
             listId: 'current-contribs-list',
             endpoint: 'current-contribs',
             sectionName: 'Current Contributions',
+            provider: {
+                name: 'GitHub',
+                iconUrl: 'https://www.google.com/s2/favicons?domain=github.com&sz=256',
+                profileUrl: 'https://github.com/ljhurst',
+                linkText: 'See my work on GitHub',
+            },
             filler: {
                 repo: {
                     name: FILLER_LOADING_TEXT,

@@ -7,6 +7,7 @@ import type {
     RepoContribution,
     QueryStringParameters,
     ErrorResponse,
+    RateLimitErrorResponse,
     GitHubFailure,
 } from './types.js';
 
@@ -54,7 +55,7 @@ const getRetryAt = (error: unknown): string | null => {
 
 const lambdaResponse = (
     statusCode: number,
-    body: RepoContribution[] | ErrorResponse,
+    body: RepoContribution[] | ErrorResponse | RateLimitErrorResponse,
 ): APIGatewayProxyResult => ({
     statusCode: statusCode,
     headers: {
