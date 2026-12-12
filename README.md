@@ -123,7 +123,7 @@ aboutme/scripts/build_lambdas.sh
 If you need to update environment variables, modify them in `aboutme/terraform/terraform.tfvars`
 and re-apply the Terraform configuration.
 
-The Spotify client secret and refresh token and the Garmin login are not environment variables:
+The Spotify client secret and refresh token, the Garmin login and the GitHub token are not environment variables:
 the Lambdas read them from SSM SecureStrings under `/aboutme/` at runtime, and Terraform never sees them.
 Store or rotate them with `aboutme/scripts/set-secrets.sh` (it prompts for each value without echoing it).
 
@@ -191,6 +191,10 @@ The contribution data is pulled from [GitHub's Public User Events API](https://d
 Its push events pick the most recently pushed repos, and
 [GitHub's List Commits API](https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28#list-commits)
 provides the latest commits on each repo's default branch.
+
+Both are called with a [fine-grained personal access token](https://github.com/settings/personal-access-tokens)
+limited to read-only access to public repositories, which raises the rate limit from 60 to 5,000 requests an hour.
+Store it with `aboutme/scripts/set-secrets.sh`.
 
 ### Garmin Connect
 

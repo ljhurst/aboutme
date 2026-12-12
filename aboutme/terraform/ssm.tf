@@ -5,6 +5,7 @@ locals {
   spotify_refresh_token_ssm_param = "/aboutme/spotify/refresh-token"
   garmin_email_ssm_param          = "/aboutme/garmin/email"
   garmin_password_ssm_param       = "/aboutme/garmin/password"
+  github_token_ssm_param          = "/aboutme/github/token"
 
   ssm_param_arn_prefix = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter"
 }
