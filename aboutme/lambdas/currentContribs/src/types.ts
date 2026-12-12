@@ -17,6 +17,12 @@ type QueryStringParameters = APIGatewayProxyEvent['queryStringParameters'];
 
 type ErrorResponse = {
     error: string;
+    retryAt?: string;
 };
 
-export type { RepoContribution, QueryStringParameters, ErrorResponse };
+type GitHubFailure = {
+    status?: number;
+    response?: { headers: Record<string, string | undefined> };
+};
+
+export type { RepoContribution, QueryStringParameters, ErrorResponse, GitHubFailure };

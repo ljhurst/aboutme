@@ -3,7 +3,12 @@ import type { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import createDebug from 'debug';
 
 import { getRecentContributions } from './contributions.js';
-import type { RepoContribution, QueryStringParameters, ErrorResponse } from './types.js';
+import type {
+    RepoContribution,
+    QueryStringParameters,
+    ErrorResponse,
+    GitHubFailure,
+} from './types.js';
 
 const log = createDebug('current-contribs:lambda');
 
@@ -23,6 +28,12 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
     } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Unknown error';
         log(`Error: ${errorMessage}`);
+
+        const retryAt = getRetryAt(error);
+        if (retryAt) {
+            return lambdaResponse(429, { error: 'rate_limited', retryAt });
+        }
+
         return lambdaResponse(500, { error: errorMessage });
     }
 };
@@ -30,6 +41,15 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
 const getReposLimit = (queryStringParameters: QueryStringParameters): number => {
     const limit = parseInt(queryStringParameters?.limit ?? '', 10);
     return isNaN(limit) ? DEFAULT_REPOS_LIMIT : limit;
+};
+
+const getRetryAt = (error: unknown): string | null => {
+    const { status, response } = (error ?? {}) as GitHubFailure;
+    const reset = Number(response?.headers['x-ratelimit-reset']);
+    const isRateLimit =
+        status === 429 || (status === 403 && response?.headers['x-ratelimit-remaining'] === '0');
+
+    return isRateLimit && reset ? new Date(reset * 1000).toISOString() : null;
 };
 
 const lambdaResponse = (

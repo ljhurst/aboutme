@@ -21,6 +21,7 @@
                     message: `Failed to load ${endpoint} data`,
                     status: response.status,
                     sectionName: endpoint,
+                    retryAt: await readRetryAt(response),
                 };
             }
 
@@ -46,6 +47,15 @@
         }
     }
 
+    async function readRetryAt(response) {
+        if (response.status !== 429) {
+            return undefined;
+        }
+
+        const body = await response.json().catch(() => ({}));
+        return body.retryAt;
+    }
+
     function renderSection(listId, template, data) {
         setInnerHtmlById(listId, template({ items: data }));
     }
@@ -56,6 +66,15 @@
 
     function handleError(sectionName, error, listId) {
         console.error(`Error processing ${sectionName}:`, error);
+
+        if (error.retryAt) {
+            const retryTime = new Date(error.retryAt).toLocaleTimeString([], {
+                hour: 'numeric',
+                minute: '2-digit',
+            });
+            renderError(listId, Handlebars.templates['rate-limit'], { retryTime });
+            return;
+        }
 
         const userFriendlyMessage = getUserFriendlyMessage(error, sectionName);
         const errorData = {
