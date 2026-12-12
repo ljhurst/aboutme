@@ -11,13 +11,6 @@
 
     const FEET_PER_METER = 3.28084;
 
-    Handlebars.registerHelper('if_plural', function (arg, options) {
-        if (arg !== 1) {
-            return options.fn(this);
-        }
-        return options.inverse(this);
-    });
-
     Handlebars.registerHelper('time_ago', function (timestamp) {
         const now = new Date();
         const past = new Date(timestamp);

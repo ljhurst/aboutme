@@ -176,13 +176,9 @@
             endpoint: 'current-contribs',
             sectionName: 'Current Contributions',
             filler: {
-                actor: {
-                    login: FILLER_LOADING_TEXT,
-                    url: FILLER_HREF,
-                },
                 repo: {
                     name: FILLER_LOADING_TEXT,
-                    url: FILLER_HREF,
+                    html_url: FILLER_HREF,
                 },
             },
         },

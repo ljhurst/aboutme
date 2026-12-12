@@ -188,8 +188,9 @@ Store the `refresh_token` and the `client_secret` for the deployed Lambda with `
 ### GitHub
 
 The contribution data is pulled from [GitHub's Public User Events API](https://docs.github.com/en/rest/activity/events?apiVersion=2022-11-28#list-public-events-for-a-user).
-Events are enriched with links from [GitHub's Repos API](https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#get-a-repository)
-and commit information from [GitHub's Commits API](https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28#compare-two-commits).
+Its push events pick the most recently pushed repos, and
+[GitHub's List Commits API](https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28#list-commits)
+provides the latest commits on each repo's default branch.
 
 ### Garmin Connect
 
