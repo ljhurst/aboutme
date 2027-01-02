@@ -32,19 +32,19 @@ repos:
       - id: zizmor
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         args: [--external-sources, --source-path=SCRIPTDIR]
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         args: [--write, --indent=2]
 
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.109.5
+    rev: v1.110.0
     hooks:
       - id: terraform_fmt
       - id: terraform_validate
