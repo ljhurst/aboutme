@@ -57,5 +57,5 @@ updates:
       default-days: 7
     groups:
       monthly-batch:
+        # No update-types: Dependabot drops v-prefixed revs from a group that sets it.
         patterns: ["*"]
-        update-types: ["minor", "patch"]
